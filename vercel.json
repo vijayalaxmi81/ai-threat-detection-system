@@ -1,0 +1,44 @@
+{
+  "projectName": "insider-threat-frontend",
+  "buildCommand": "",
+  "outputDirectory": "frontend",
+  "public": true,
+  "framework": null,
+  "cleanUrls": true,
+  "env": {
+    "REACT_APP_API_URL": {
+      "description": "Backend API URL",
+      "example": "https://your-app-name.render.com"
+    }
+  },
+  "routes": [
+    {
+      "src": "/(?!api/)",
+      "dest": "/index.html",
+      "methods": ["GET"]
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ]
+}

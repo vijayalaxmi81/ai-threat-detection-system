@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: insider-threat-api
+    env: python
+    plan: free
+    
+    # Build configuration
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port 8000
+    
+    # Environment
+    envVars:
+      - key: FASTAPI_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: backend/threat_detection.db
+      - key: CORS_ORIGINS
+        value: "*"
+    
+    # Scaling
+    numInstances: 1
+    
+    # Health check
+    healthCheckPath: /health
+    
+    # Auto-deploy
+    autoDeploy: true

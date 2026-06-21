@@ -1,0 +1,444 @@
+/**
+ * Custom Styling for Insider Threat Detection System
+ * Cybersecurity Theme: Dark navy, red accents, professional design
+ */
+
+/* Color Variables */
+:root {
+    --primary: #1a1a2e;      /* Dark navy */
+    --secondary: #16213e;    /* Darker navy */
+    --accent: #e94560;       /* Red accent */
+    --success: #2ecc71;      /* Green for low risk */
+    --warning: #f39c12;      /* Orange for medium risk */
+    --danger: #e74c3c;       /* Red for high risk */
+    --critical: #c0392b;     /* Dark red for critical */
+    --background: #0f0f1e;   /* Very dark background */
+    --surface: #161625;      /* Card surface */
+    --border: #2a2a3e;       /* Border color */
+    --text: #ecf0f1;         /* Light text */
+    --muted: #95a5a6;        /* Muted text */
+}
+
+/* ============ Global Styles ============ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* ============ Navigation Bar ============ */
+
+.navbar {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-bottom: 2px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(233, 69, 96, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--accent) !important;
+}
+
+.nav-link {
+    color: var(--text) !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent) !important;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent);
+}
+
+/* ============ Cards & Containers ============ */
+
+.card {
+    background-color: var(--surface);
+    border-color: var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 12px rgba(233, 69, 96, 0.2);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-color: var(--border);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.card-body {
+    color: var(--text);
+}
+
+/* ============ Buttons ============ */
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #d63548;
+    border-color: #d63548;
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary);
+    border-color: var(--accent);
+}
+
+/* ============ Forms ============ */
+
+.form-control,
+.form-select {
+    background-color: var(--secondary);
+    border-color: var(--border);
+    color: var(--text);
+    transition: border-color 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: var(--muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--surface);
+    border-color: var(--accent);
+    color: var(--text);
+    box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25);
+}
+
+.form-label {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* ============ Alerts & Status ============ */
+
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-danger {
+    background-color: rgba(199, 57, 35, 0.15);
+    color: #ff6b6b;
+}
+
+.alert-warning {
+    background-color: rgba(243, 156, 18, 0.15);
+    color: #ffc107;
+}
+
+.alert-success {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #51cf66;
+}
+
+.alert-info {
+    background-color: rgba(52, 152, 219, 0.15);
+    color: #74c0fc;
+}
+
+/* ============ Risk Level Badges ============ */
+
+.badge-low {
+    background-color: var(--success);
+    color: white;
+}
+
+.badge-medium {
+    background-color: var(--warning);
+    color: white;
+}
+
+.badge-high {
+    background-color: var(--danger);
+    color: white;
+}
+
+.badge-critical {
+    background-color: var(--critical);
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+/* Pulse animation for critical alerts */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ============ Dashboard Stats ============ */
+
+.stat-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    color: var(--text);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h6 {
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0;
+}
+
+.stat-card .stat-subtext {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* ============ Tables ============ */
+
+.table {
+    color: var(--text);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(22, 33, 62, 0.5);
+}
+
+.table-striped > tbody > tr:hover {
+    background-color: rgba(233, 69, 96, 0.1);
+}
+
+.table thead {
+    background-color: var(--secondary);
+    border-bottom: 2px solid var(--border);
+}
+
+.table th {
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* ============ Tabs ============ */
+
+.nav-tabs {
+    border-color: var(--border);
+}
+
+.nav-tabs .nav-link {
+    color: var(--muted);
+    border-color: var(--border);
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--primary);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ============ Progress Bars ============ */
+
+.progress {
+    background-color: var(--secondary);
+    border-radius: 8px;
+    height: 24px;
+}
+
+.progress-bar {
+    background-color: var(--accent);
+}
+
+/* ============ Charts ============ */
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+    background-color: var(--surface);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+/* ============ Utility Classes ============ */
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+.text-accent {
+    color: var(--accent) !important;
+}
+
+.border-top {
+    border-top: 1px solid var(--border) !important;
+}
+
+.border-bottom {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.bg-surface {
+    background-color: var(--surface) !important;
+}
+
+/* ============ Modal ============ */
+
+.modal-content {
+    background-color: var(--surface);
+    border-color: var(--border);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-color: var(--border);
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+/* ============ Spinner/Loading ============ */
+
+.spinner-border {
+    color: var(--accent);
+}
+
+.spinner-text {
+    color: var(--text);
+}
+
+/* ============ Responsive Design ============ */
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .stat-card {
+        margin-bottom: 15px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+/* ============ Scrollbar Styling ============ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d63548;
+}
+
+/* ============ Print Styles ============ */
+
+@media print {
+    .navbar,
+    footer,
+    .btn {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .card {
+        background-color: white;
+        color: black;
+        border: 1px solid #ccc;
+    }
+}
